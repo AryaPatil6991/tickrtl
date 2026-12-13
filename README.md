@@ -8,7 +8,8 @@ it is the first model of its kind.
 |---|---|
 | Dataset (Hugging Face) | https://huggingface.co/datasets/aryapatil6991/tickrtl-latency-contracts |
 | Model, LoRA adapter (Hugging Face) | https://huggingface.co/aryapatil6991/TickRTL-Qwen3.5-4B-LoRA |
-| Dataset and model on Kaggle | search "TickRTL" under user `aryapatil0110` |
+| Dataset (Kaggle) | https://www.kaggle.com/datasets/aryapatil0110/tickrtl-latency-contracts |
+| Model (Kaggle) | https://www.kaggle.com/models/aryapatil0110/tickrtl-qwen3-5-4b-lora |
 
 ## The idea
 Low-latency trading RTL is specified by a *cycle contract*: exactly L cycles from accept to output, a single-cycle valid

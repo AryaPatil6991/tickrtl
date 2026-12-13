@@ -47,6 +47,16 @@ rates, and the model does not build large designs such as ITCH decoders. The com
 not compute-matched (AutoScientist stopped it after one iteration), so the improvement cannot be attributed to Adaptive
 Data alone. Single samples are noisy.
 
+## Dataset insights (Adaption Visualize and local analysis)
+![Design families and required latency](assets/visualize_families_latency.png)
+![Completion length by family](assets/visualize_completion_length.png)
+
+- Eight design families, none above about 21% of the 1,887 training prompts.
+- **Limitation:** 91% of prompts require 1 to 3 cycles of latency. Pipelines of 5 or more cycles are rare, so the model has seen little of deep-pipeline timing.
+- Adaptive Data rewrites (878 verified rows) are longer and documented: median 1,402 vs 835 characters, about 5 comment lines vs 0, and fewer `always` blocks (median 1 vs 2). All still pass the original testbenches. We show they are different, not that they are better. See `assets/adaptive_compare.md`.
+
+![Original vs rewritten length](assets/adaptive_compare.png)
+
 ## Reproduce
 ```bash
 python3 gen/smoke.py                       # quick generator check

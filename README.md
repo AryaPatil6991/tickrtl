@@ -8,8 +8,9 @@ it is the first model of its kind.
 |---|---|
 | Dataset (Hugging Face) | https://huggingface.co/datasets/aryapatil6991/tickrtl-latency-contracts |
 | Model, LoRA adapter (Hugging Face) | https://huggingface.co/aryapatil6991/TickRTL-Qwen3.5-4B-LoRA |
+| Model, merged full weights (Hugging Face) | https://huggingface.co/aryapatil6991/TickRTL-Qwen3.5-4B |
 | Dataset (Kaggle) | https://www.kaggle.com/datasets/aryapatil0110/tickrtl-latency-contracts |
-| Model (Kaggle) | https://www.kaggle.com/models/aryapatil0110/tickrtl-qwen3-5-4b-lora |
+| Model (Kaggle, variations `default` = adapter and `merged-fp16` = full weights) | https://www.kaggle.com/models/aryapatil0110/tickrtl-qwen3-5-4b-lora |
 
 ## The idea
 Low-latency trading RTL is specified by a *cycle contract*: exactly L cycles from accept to output, a single-cycle valid
@@ -39,6 +40,8 @@ The convention is in [`docs/LATENCY_CONTRACT.md`](docs/LATENCY_CONTRACT.md).
 | FinHardBench (33, external) passes | 0 / 33 | 1 / 33 |
 | VerilogEval spec-to-rtl (152*) passes | 35 (23.0%) | 38 (25.0%), within CI |
 | TickRTL-ITCH (8 tasks x 4 samples) passes | 0 / 32 | 0 / 32 |
+
+The merged full-weight model was re-scored on the 53 held-out problems: 83.0% compile, 45.3% pass (24/53), 100% of passing designs synthesize (same as the adapter).
 
 \*4 problems unpassable with their own reference in our environment were excluded.
 
